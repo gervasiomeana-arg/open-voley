@@ -1,3 +1,4 @@
+import { getStoredLocale, translateUi } from '../shared/locale';
 import React, { useState, useRef, useEffect } from 'react';
 import { 
   User, 
@@ -48,6 +49,8 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
   onOpenHelp,
   onLogout,
 }) => {
+  const locale = getStoredLocale();
+  const t = (text: string) => translateUi(text, locale);
   const [isOpen, setIsOpen] = useState(false);
   const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -69,7 +72,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex items-center gap-2 p-1.5 pr-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition group"
-        title="Perfil y Configuración"
+        title={t("Perfil y Configuración")}
       >
         {currentUser?.picture ? (
           <img
@@ -110,7 +113,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
             {trialInfo && (
               <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20 text-[10px]">
                 <Clock className="w-3 h-3" />
-                <span>Licencia activa: {trialInfo.daysRemaining} días restantes</span>
+                <span>{t("Licencia activa:")} {trialInfo.daysRemaining} {t("días restantes")}</span>
               </div>
             )}
           </div>
@@ -118,8 +121,8 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
           {/* Role Switcher Section */}
           <div className="px-3 py-2 border-b border-slate-800">
             <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1.5 px-1">
-              <span>Vista de Rol Activo</span>
-              <span className="text-amber-400 font-bold">Personalizada</span>
+              <span>{t("Vista de Rol Activo")}</span>
+              <span className="text-amber-400 font-bold">{t("Personalizada")}</span>
             </div>
 
             <div className="relative">
@@ -176,7 +179,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition text-left"
             >
               <CreditCard className="w-4 h-4 text-emerald-400" />
-              <span>Planes y Licencias</span>
+              <span>{t("Planes y Licencias")}</span>
             </button>
 
             <button
@@ -187,7 +190,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition text-left"
             >
               <Download className="w-4 h-4 text-cyan-400" />
-              <span>Exportar / Importar DVW</span>
+              <span>{t("Exportar / Importar DVW")}</span>
             </button>
 
             <button
@@ -198,7 +201,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition text-left"
             >
               <HelpCircle className="w-4 h-4 text-amber-400" />
-              <span>Guía Rápida de Códigos FIVB</span>
+              <span>{t("Guía Rápida de Códigos FIVB")}</span>
             </button>
 
             <button
@@ -209,7 +212,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-amber-300 hover:bg-slate-800 transition text-left"
             >
               <RotateCcw className="w-4 h-4 text-amber-400" />
-              <span>Reiniciar partido a demo FIVB</span>
+              <span>{t("Reiniciar partido a demo FIVB")}</span>
             </button>
           </div>
 
@@ -223,7 +226,7 @@ export const UserProfileMenu: React.FC<UserProfileMenuProps> = ({
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition text-left font-bold"
             >
               <LogOut className="w-4 h-4" />
-              <span>Cerrar Sesión</span>
+              <span>{t("Cerrar Sesión")}</span>
             </button>
           </div>
         </div>

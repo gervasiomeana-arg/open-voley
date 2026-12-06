@@ -1,3 +1,4 @@
+import { getStoredLocale, translateUi } from '../shared/locale';
 import React, { useState, useEffect } from 'react';
 import { MatchData, Player, TeamSide } from '../types';
 import { 
@@ -56,6 +57,8 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
   match,
   onSavePreparation,
 }) => {
+  const locale = getStoredLocale();
+  const t = (text: string) => translateUi(text, locale);
   const [homeRot, setHomeRot] = useState<number[]>(() => buildSetRotation(match.homePlayers, match.homeRotation));
   const [awayRot, setAwayRot] = useState<number[]>(() => buildSetRotation(match.awayPlayers, match.awayRotation));
   const [serverTeam, setServerTeam] = useState<TeamSide>(match.server?.team || 'home');
@@ -109,7 +112,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Formación del set" className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+    <div role="dialog" aria-modal="true" aria-label={t("Formación del set")} className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
       <div 
         className="bg-slate-900 border border-slate-800 rounded-t-3xl sm:rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl flex flex-col max-h-[96vh] sm:max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
@@ -121,7 +124,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
               <Users className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-black text-white">Formación del Set</h2>
+              <h2 className="text-sm sm:text-base font-black text-white">{t("Formación del Set")}</h2>
               <p className="text-xs text-slate-400">
                 {match.homeTeamName} vs {match.awayTeamName} • Set {match.currentSet || 1}
               </p>
@@ -130,7 +133,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
 
           <button
             onClick={onClose}
-            aria-label="Cerrar formación"
+            aria-label={t("Cerrar formación")}
             className="p-1.5 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -140,8 +143,8 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
         {/* Content */}
         <div className="p-3 sm:p-6 overflow-y-auto space-y-3 sm:space-y-6">
           
-          <p className="text-sm text-slate-200">Elegí el número en cada posición para ambos equipos. La vista «Por función» del scout no cambia esta formación.</p>
-          {match.actions.some(a => a.setNumber === match.currentSet) && <p role="note" className="rounded-lg border border-amber-400/40 bg-amber-500/10 p-2 text-xs text-amber-200">El set ya comenzó: corregís la formación actual. El marcador y las acciones anteriores se conservan.</p>}
+          <p className="text-sm text-slate-200">{t("Elegí el número en cada posición para ambos equipos. La vista «Por función» del scout no cambia esta formación.")}</p>
+          {match.actions.some(a => a.setNumber === match.currentSet) && <p role="note" className="rounded-lg border border-amber-400/40 bg-amber-500/10 p-2 text-xs text-amber-200">{t("El set ya comenzó: corregís la formación actual. El marcador y las acciones anteriores se conservan.")}</p>}
           {/* Saque Inicial */}
           <div className="bg-slate-950 p-3 sm:p-4 rounded-2xl border border-slate-800 space-y-2">
             <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
@@ -159,7 +162,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
               >
                 <div>
                   <span className="text-xs font-black block">{match.homeTeamName}</span>
-                  <span className="text-[10px] text-slate-400">Local saca primero</span>
+                  <span className="text-[10px] text-slate-400">{t("Local saca primero")}</span>
                 </div>
                 {serverTeam === 'home' && <CheckCircle2 className="w-4 h-4 text-amber-400" />}
               </button>
@@ -175,14 +178,14 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
               >
                 <div>
                   <span className="text-xs font-black block">{match.awayTeamName}</span>
-                  <span className="text-[10px] text-slate-400">Rival saca primero</span>
+                  <span className="text-[10px] text-slate-400">{t("Rival saca primero")}</span>
                 </div>
                 {serverTeam === 'away' && <CheckCircle2 className="w-4 h-4 text-cyan-400" />}
               </button>
             </div>
           </div>
 
-          <p className="text-xs text-slate-300">Tocá una posición de cancha y después el jugador en la lista del mismo equipo. Si ya está en otra posición, se intercambian.</p>
+          <p className="text-xs text-slate-300">{t("Tocá una posición de cancha y después el jugador en la lista del mismo equipo. Si ya está en otra posición, se intercambian.")}</p>
           <div className="grid grid-cols-2 lg:grid-cols-[1fr_1.3fr_1fr] gap-3 items-start">
             {/* Both halves stay together, also on mobile. */}
             <div className="col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 rounded-2xl bg-slate-950 border border-slate-700 p-3 space-y-3">
@@ -192,11 +195,11 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
                 const positions = team === 'home' ? [1, 6, 5, 2, 3, 4] : [4, 3, 2, 5, 6, 1];
                 return (
                   <React.Fragment key={team}>
-                    {team === 'away' && <div className="h-1 rounded-full bg-white" aria-label="Red" />}
+                    {team === 'away' && <div className="h-1 rounded-full bg-white" aria-label={t("Red")} />}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <span className={`text-xs font-black truncate ${team === 'home' ? 'text-blue-300' : 'text-fuchsia-300'}`}>{team === 'home' ? match.homeTeamName : match.awayTeamName}</span>
-                        <button type="button" onClick={() => handleRotate(team)} className="p-2 rounded-lg bg-slate-800 text-white text-xs flex items-center gap-1" aria-label={`Rotar formación de ${team === 'home' ? match.homeTeamName : match.awayTeamName}`}><RotateCw className="w-3.5 h-3.5" />Rotar</button>
+                        <button type="button" onClick={() => handleRotate(team)} className="p-2 rounded-lg bg-slate-800 text-white text-xs flex items-center gap-1" aria-label={`Rotar formación de ${team === 'home' ? match.homeTeamName : match.awayTeamName}`}><RotateCw className="w-3.5 h-3.5" />{t("Rotar")}</button>
                       </div>
                       <div className="grid grid-cols-3 gap-1.5">
                         {positions.map((position) => {
@@ -211,7 +214,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
                                 update(previous => assignSetPosition(previous, position - 1, Number(event.target.value)));
                                 setSelectedPosition({team, index:position - 1});
                               }} className="mt-1 min-h-11 w-full rounded-lg bg-slate-950 px-1 text-sm font-bold text-white">
-                                {!number && <option value={0}>Sin asignar</option>}
+                                {!number && <option value={0}>{t("Sin asignar")}</option>}
                                 {players.filter(p => p.position !== 'L').sort((a,b)=>a.number-b.number).map(p=><option key={p.id} value={p.number}>#{p.number} · {p.position==='S'?'Armador':p.position==='OH'?'Punta':p.position==='MB'?'Central':'Opuesto'} · {p.name}</option>)}
                               </select>
                             </label>
@@ -219,15 +222,15 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
                         })}
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
-                        <span>Líberos:</span>
+                        <span>{t("Líberos:")}</span>
                         {players.filter((p) => p.position === 'L').map((p) => <span key={p.id} className="px-2 py-1 rounded-lg border border-lime-100 bg-lime-300 text-slate-950 font-bold">L #{p.number}</span>)}
-                        {!players.some((p) => p.position === 'L') && <span>Sin registrar</span>}
+                        {!players.some((p) => p.position === 'L') && <span>{t("Sin registrar")}</span>}
                       </div>
                     </div>
                   </React.Fragment>
                 );
               })}
-              <p className="text-[10px] text-slate-400">Los líberos se seleccionan aparte en el scout para registrar sus acciones.</p>
+              <p className="text-[10px] text-slate-400">{t("Los líberos se seleccionan aparte en el scout para registrar sus acciones.")}</p>
             </div>
 
             {(['home', 'away'] as const).map((team) => {
@@ -256,7 +259,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
               );
             })}
           </div>
-          {!canConfirm && <p role="alert" className="text-xs text-amber-400">Cada equipo necesita seis jugadores distintos, sin incluir a los líberos. Completá el plantel antes de iniciar.</p>}
+          {!canConfirm && <p role="alert" className="text-xs text-amber-400">{t("Cada equipo necesita seis jugadores distintos, sin incluir a los líberos. Completá el plantel antes de iniciar.")}</p>}
 
         </div>
 
@@ -267,7 +270,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
             onClick={onClose}
             className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white text-xs font-bold transition"
           >
-            Cancelar
+            {t("Cancelar")}
           </button>
 
           <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:items-center sm:w-auto sm:justify-end">
@@ -277,7 +280,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
               onClick={() => handleConfirm(false)}
               className="disabled:opacity-40 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-white rounded-xl text-xs font-black border border-cyan-500/30 transition cursor-pointer"
             >
-              Guardar formación
+              {t("Guardar formación")}
             </button>
 
             <button
@@ -287,7 +290,7 @@ export const MatchPreparationModal: React.FC<MatchPreparationModalProps> = ({
               className="disabled:opacity-40 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-lg shadow-amber-500/20"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Guardar y volver al scout</span>
+              <span>{t("Guardar y volver al scout")}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
