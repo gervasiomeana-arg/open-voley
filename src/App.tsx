@@ -1,7 +1,7 @@
 import { saveScoutPreset } from './utils/scoutCourtLayout';
 import {UserDataStoragePanel} from './components/UserDataStoragePanel';
 import { userStorage } from './services/userStorage';
-import { AppLocale, getStoredLocale, translateUi } from './shared/locale';
+import { AppLocale, getStoredLocale, saveLocale, translateUi } from './shared/locale';
 import { TacticalWhiteboard } from './components/TacticalWhiteboard';
 import React, { useState, useEffect } from 'react';
 import { applyRallyWinner, pointWinnerFromAction, rotateClockwise } from './utils/matchRotationEngine';
@@ -85,14 +85,10 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [locale, setLocale] = useState<AppLocale>(() => {
-    if (typeof window === 'undefined') return 'es';
-    const query = new URLSearchParams(window.location.search).get('lang');
-    return query === 'pt' || query === 'pt-BR' ? 'pt-BR' : getStoredLocale();
-  });
+  const [locale, setLocale] = useState<AppLocale>(getStoredLocale);
   const t = (text: string) => translateUi(text, locale);
   const changeLocale = (nextLocale: AppLocale) => {
-    window.localStorage.setItem('openvoley_public_locale', nextLocale);
+    saveLocale(nextLocale);
     document.documentElement.lang = nextLocale;
     setLocale(nextLocale);
   };

@@ -1,6 +1,6 @@
 import React, { Component, Suspense, lazy, useEffect, useState } from 'react';
 import { WelcomeLandingPage } from './components/WelcomeLandingPage';
-import { AppLocale, getStoredLocale } from './shared/locale';
+import { AppLocale, getStoredLocale, saveLocale, translateUi } from './shared/locale';
 
 // Keep scouting, video and AI out of a visitor's initial download.
 const App = lazy(() => import('./App'));
@@ -24,7 +24,13 @@ export function PublicEntry() {
   const [enterApp, setEnterApp] = useState(false);
   const [auth, setAuth] = useState<'new' | 'existing' | null>(null);
   const [plans, setPlans] = useState(false);
-  const [locale, setLocale] = useState<AppLocale>(() => getStoredLocale());
+  const [locale, setLocale] = useState<AppLocale>('es');
+
+  useEffect(() => {
+    const initialLocale = getStoredLocale();
+    setLocale(initialLocale);
+    saveLocale(initialLocale);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -32,7 +38,7 @@ export function PublicEntry() {
 
   const handleLocaleChange = (nextLocale: AppLocale) => {
     setLocale(nextLocale);
-    window.localStorage.setItem('openvoley_public_locale', nextLocale);
+    saveLocale(nextLocale);
     document.documentElement.lang = nextLocale;
   };
 
@@ -57,7 +63,7 @@ export function PublicEntry() {
     return () => controller.abort();
   }, []);
 
-  const loading = <p role="status" className="p-6 bg-slate-950 text-white">Cargando OPEN VOLEY…</p>;
+  const loading = <p role="status" className="p-6 bg-slate-950 text-white">{translateUi('Cargando OPEN VOLEY…', locale)}</p>;
   if (enterApp) return <LoadBoundary><Suspense fallback={loading}><App /></Suspense></LoadBoundary>;
 
   return <>

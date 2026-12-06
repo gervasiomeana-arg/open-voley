@@ -1,6 +1,25 @@
 import React from 'react';
 
-export type AppLocale = 'es' | 'pt-BR';
+import { translateInternational, type InternationalLocale } from './internationalMessages';
+
+export const localeLabels = { es: 'Español', 'pt-BR': 'Português BR', en: 'English', fr: 'Français' } as const;
+export type AppLocale = 'es' | 'pt-BR' | InternationalLocale;
+
+function readLocale(value: string | null): AppLocale | undefined {
+  if (value === 'pt') return 'pt-BR';
+  return value === 'es' || value === 'pt-BR' || value === 'en' || value === 'fr' ? value : undefined;
+}
+
+export function saveLocale(locale: AppLocale) {
+  try {
+    window.localStorage.setItem('openvoley_public_locale', locale);
+  } catch { /* A blocked store does not prevent changing language. */ }
+  const url = new URL(window.location.href);
+  if (url.searchParams.has('lang') && url.searchParams.get('lang') !== locale) {
+    url.searchParams.set('lang', locale);
+    window.history.replaceState(window.history.state, '', url);
+  }
+}
 
 const ptBR: Record<string, string> = {
   'Inicio': 'Início', 'Equipo': 'Equipe', 'Competición': 'Competição', 'Partido': 'Partida',
@@ -515,7 +534,7 @@ const ptBR: Record<string, string> = {
 };
 
 export const translateUi = (text: string, locale: AppLocale): string =>
-  locale === 'pt-BR' ? (ptBR[text] ?? text) : text;
+  locale === 'pt-BR' ? (ptBR[text] ?? text) : locale === 'es' ? text : translateInternational(text, locale);
 
 const translatedAttributes = ['title', 'aria-label', 'placeholder', 'alt'] as const;
 
@@ -545,5 +564,11 @@ export const LocalizedTree: React.FC<React.PropsWithChildren<{ locale: AppLocale
 
 export const getStoredLocale = (): AppLocale => {
   if (typeof window === 'undefined') return 'es';
-  return window.localStorage.getItem('openvoley_public_locale') === 'pt-BR' ? 'pt-BR' : 'es';
+  const requested = readLocale(new URLSearchParams(window.location.search).get('lang'));
+  if (requested) return requested;
+  try {
+    return readLocale(window.localStorage.getItem('openvoley_public_locale')) ?? 'es';
+  } catch {
+    return 'es';
+  }
 };
