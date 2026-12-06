@@ -1,3 +1,4 @@
+import { getStoredLocale, translateUi } from '../shared/locale';
 import { userStorage } from '../services/userStorage';
 import React, { useState, useEffect, useMemo } from 'react';
 import { MatchData, Player, TeamSide } from '../types';
@@ -61,6 +62,8 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
   onTeamsUpdated,
   onStartMatch,
 }) => {
+  const locale = getStoredLocale();
+  const t = (text: string) => translateUi(text, locale);
   const safeTeams = savedTeams.length > 0 ? savedTeams : getSavedTeams();
   const effectiveRecentMatches = recentMatches.length > 0 ? recentMatches : getSavedMatches();
 
@@ -599,10 +602,10 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-black text-white leading-tight">
-                  Nuevo Partido
+                  {t("Nuevo Partido")}
                 </h2>
                 <p className="text-[11px] text-slate-400">
-                  Configuración rápida en 60 segundos
+                  {t("Configuración rápida en 60 segundos")}
                 </p>
               </div>
             </div>
@@ -610,7 +613,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
             <button
               onClick={onClose}
               className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition cursor-pointer"
-              title="Cerrar asistente"
+              title={t("Cerrar asistente")}
             >
               <X className="w-5 h-5" />
             </button>
@@ -678,21 +681,21 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
           <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2.5 flex items-center justify-between text-xs text-amber-300">
             <div className="flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>Tienes un partido guardado temporalmente en preparación.</span>
+              <span>{t("Tienes un partido guardado temporalmente en preparación.")}</span>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRestoreDraft}
                 className="underline font-bold hover:text-white cursor-pointer"
               >
-                Recuperar
+                {t("Recuperar")}
               </button>
               <span className="text-slate-500">·</span>
               <button
                 onClick={handleDiscardDraft}
                 className="text-slate-400 hover:text-white cursor-pointer"
               >
-                Descartar
+                {t("Descartar")}
               </button>
             </div>
           </div>
@@ -712,13 +715,13 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
               {/* Question header */}
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block mb-1">
-                  Paso 1 de 5
+                  {t("Paso 1 de 5")}
                 </span>
                 <h3 className="text-lg sm:text-xl font-black text-white">
-                  ¿Qué equipo vas a ascoutear?
+                  {t("¿Qué equipo vas a ascoutear?")}
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Selecciona tu equipo de la biblioteca o crea uno nuevo con 1 clic.
+                  {t("Selecciona tu equipo de la biblioteca o crea uno nuevo con 1 clic.")}
                 </p>
               </div>
 
@@ -730,10 +733,10 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                       <RotateCcw className="w-4 h-4 text-cyan-400 shrink-0" />
                       <div>
                         <div className="text-xs font-bold text-slate-200">
-                          Partido Reciente: {effectiveRecentMatches[0].homeTeamName} vs {effectiveRecentMatches[0].awayTeamName}
+                          {t("Partido Reciente:")} {effectiveRecentMatches[0].homeTeamName} vs {effectiveRecentMatches[0].awayTeamName}
                         </div>
                         <div className="text-[10px] text-slate-400">
-                          Reutiliza equipos y alineaciones con marcador en limpio (0-0)
+                          {t("Reutiliza equipos y alineaciones con marcador en limpio (0-0)")}
                         </div>
                       </div>
                     </div>
@@ -743,7 +746,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                       className="bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-700 flex items-center gap-1.5 transition cursor-pointer shrink-0"
                     >
                       <Copy className="w-3.5 h-3.5" />
-                      <span>[ Repetir Partido ]</span>
+                      <span>{t("[ Repetir Partido ]")}</span>
                     </button>
                   </div>
                 )}
@@ -752,13 +755,13 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
               {/* Teams List */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-300">Mis Equipos Registrados</span>
+                  <span className="font-bold text-slate-300">{t("Mis Equipos Registrados")}</span>
                   <button
                     onClick={() => setIsCreatingHomeTeam(!isCreatingHomeTeam)}
                     className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <PlusCircle className="w-3.5 h-3.5" />
-                    <span>+ Crear Equipo</span>
+                    <span>{t("+ Crear Equipo")}</span>
                   </button>
                 </div>
 
@@ -767,29 +770,29 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                   <div className="bg-slate-950 p-4 rounded-2xl border border-amber-500/40 space-y-3 animate-in fade-in">
                     <div className="text-xs font-bold text-white flex items-center gap-1.5">
                       <Shield className="w-4 h-4 text-amber-400" />
-                      <span>Crear Nuevo Equipo Propio</span>
+                      <span>{t("Crear Nuevo Equipo Propio")}</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <div className="sm:col-span-2">
-                        <label className="text-[10px] font-bold text-slate-400 block mb-1">Nombre del Club / Equipo</label>
+                        <label className="text-[10px] font-bold text-slate-400 block mb-1">{t("Nombre del Club / Equipo")}</label>
                         <input
                           type="text"
                           value={newHomeTeamName}
                           onChange={(e) => handleCheckHomeTeamDuplicate(e.target.value)}
-                          placeholder="Ej: Club Ciudad de Campana"
+                          placeholder={t("Ej: Club Ciudad de Campana")}
                           className="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                           autoFocus
                         />
                       </div>
 
                       <div>
-                        <label className="text-[10px] font-bold text-slate-400 block mb-1">Categoría</label>
+                        <label className="text-[10px] font-bold text-slate-400 block mb-1">{t("Categoría")}</label>
                         <input
                           type="text"
                           value={newHomeTeamCategory}
                           onChange={(e) => setNewHomeTeamCategory(e.target.value)}
-                          placeholder="Sub 18 / Primera"
+                          placeholder={t("Sub 18 / Primera")}
                           className="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                         />
                       </div>
@@ -800,7 +803,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                       <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5">
                           <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
-                          Ya existe un equipo llamado "{duplicateTeamWarning.name}".
+                          {t("Ya existe un equipo llamado \"")}{duplicateTeamWarning.name}".
                         </span>
                         <button
                           type="button"
@@ -812,7 +815,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                           }}
                           className="font-bold underline hover:text-white"
                         >
-                          Usar este equipo
+                          {t("Usar este equipo")}
                         </button>
                       </div>
                     )}
@@ -827,7 +830,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                         }}
                         className="px-3 py-1.5 text-xs text-slate-400 hover:text-white cursor-pointer"
                       >
-                        Cancelar
+                        {t("Cancelar")}
                       </button>
                       <button
                         type="button"
@@ -835,7 +838,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                         disabled={!newHomeTeamName.trim()}
                         className="bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold text-xs px-4 py-1.5 rounded-xl shadow transition cursor-pointer"
                       >
-                        Guardar y Seleccionar
+                        {t("Guardar y Seleccionar")}
                       </button>
                     </div>
                   </div>
@@ -876,12 +879,12 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                               </span>
                               {isFavorite && (
                                 <span className="text-[10px] bg-amber-500/20 text-amber-400 px-1.5 py-0.2 rounded font-bold shrink-0">
-                                  ⭐ Habitual
+                                  {t("⭐ Habitual")}
                                 </span>
                               )}
                             </div>
                             <span className="text-[11px] text-slate-400 block truncate">
-                              {team.category} · {team.players?.length || 0} jugadoras
+                              {team.category} · {team.players?.length || 0} {t("jugadoras")}
                             </span>
                           </div>
                         </div>
@@ -907,13 +910,13 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
               {/* Question header */}
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold block mb-1">
-                  Paso 2 de 5
+                  {t("Paso 2 de 5")}
                 </span>
                 <h3 className="text-lg sm:text-xl font-black text-white">
-                  ¿Contra quién juegan?
+                  {t("¿Contra quién juegan?")}
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Selecciona el rival de tu base de datos o agrégalo en segundos.
+                  {t("Selecciona el rival de tu base de datos o agrégalo en segundos.")}
                 </p>
               </div>
 
@@ -926,7 +929,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                       type="text"
                       value={rivalSearchQuery}
                       onChange={(e) => setRivalSearchQuery(e.target.value)}
-                      placeholder="Buscar rival por nombre o categoría..."
+                      placeholder={t("Buscar rival por nombre o categoría...")}
                       className="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white focus:outline-none"
                     />
                   </div>
@@ -936,7 +939,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     className="bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-white font-bold text-xs px-3.5 py-2.5 rounded-xl border border-slate-700 flex items-center gap-1.5 transition cursor-pointer shrink-0"
                   >
                     <PlusCircle className="w-3.5 h-3.5" />
-                    <span>+ Nuevo Rival</span>
+                    <span>{t("+ Nuevo Rival")}</span>
                   </button>
                 </div>
 
@@ -945,24 +948,24 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                   <div className="bg-slate-950 p-4 rounded-2xl border border-cyan-500/40 space-y-3 animate-in fade-in">
                     <div className="text-xs font-bold text-white flex items-center gap-1.5">
                       <Users className="w-4 h-4 text-cyan-400" />
-                      <span>Registrar Nuevo Equipo Rival</span>
+                      <span>{t("Registrar Nuevo Equipo Rival")}</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <div className="sm:col-span-2">
-                        <label className="text-[10px] font-bold text-slate-400 block mb-1">Nombre del Rival</label>
+                        <label className="text-[10px] font-bold text-slate-400 block mb-1">{t("Nombre del Rival")}</label>
                         <input
                           type="text"
                           value={newOpponentName}
                           onChange={(e) => handleCheckOpponentDuplicate(e.target.value)}
-                          placeholder="Ej: Boca Juniors / Chile / Vélez"
+                          placeholder={t("Ej: Boca Juniors / Chile / Vélez")}
                           className="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                           autoFocus
                         />
                       </div>
 
                       <div>
-                        <label className="text-[10px] font-bold text-slate-400 block mb-1">Categoría</label>
+                        <label className="text-[10px] font-bold text-slate-400 block mb-1">{t("Categoría")}</label>
                         <input
                           type="text"
                           value={newOpponentCategory}
@@ -978,7 +981,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                       <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300 flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5">
                           <AlertTriangle className="w-3.5 h-3.5 text-cyan-400" />
-                          Este rival ya existe en tu base de datos: "{duplicateOpponentWarning.name}".
+                          {t("Este rival ya existe en tu base de datos: \"")}{duplicateOpponentWarning.name}".
                         </span>
                         <button
                           type="button"
@@ -990,7 +993,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                           }}
                           className="font-bold underline hover:text-white"
                         >
-                          Usar este rival
+                          {t("Usar este rival")}
                         </button>
                       </div>
                     )}
@@ -1005,7 +1008,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                         }}
                         className="px-3 py-1.5 text-xs text-slate-400 hover:text-white cursor-pointer"
                       >
-                        Cancelar
+                        {t("Cancelar")}
                       </button>
                       <button
                         type="button"
@@ -1013,7 +1016,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                         disabled={!newOpponentName.trim()}
                         className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold text-xs px-4 py-1.5 rounded-xl shadow transition cursor-pointer"
                       >
-                        Crear Rival y Seleccionar
+                        {t("Crear Rival y Seleccionar")}
                       </button>
                     </div>
                   </div>
@@ -1051,7 +1054,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                               {opp.name}
                             </span>
                             <span className="text-[11px] text-slate-400 block truncate">
-                              {opp.category} · {opp.players?.length || 0} jugadoras
+                              {opp.category} · {opp.players?.length || 0} {t("jugadoras")}
                             </span>
                           </div>
                         </div>
@@ -1064,7 +1067,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                   })}
                   {filteredOpponents.length === 0 && (
                     <div className="sm:col-span-2 text-center py-6 text-xs text-slate-500 bg-slate-950/50 rounded-2xl border border-slate-800">
-                      No se encontraron rivales coincidentes. Haz clic en <strong>+ Nuevo Rival</strong> para agregarlo.
+                      {t("No se encontraron rivales coincidentes. Haz clic en")} <strong>{t("+ Nuevo Rival")}</strong> {t("para agregarlo.")}
                     </div>
                   )}
                 </div>
@@ -1082,13 +1085,13 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
               {/* Question header */}
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block mb-1">
-                  Paso 3 de 5
+                  {t("Paso 3 de 5")}
                 </span>
                 <h3 className="text-lg sm:text-xl font-black text-white">
-                  ¿Cuándo se juega?
+                  {t("¿Cuándo se juega?")}
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Valores predeterminados cargados automáticamente para ahorrar tiempo.
+                  {t("Valores predeterminados cargados automáticamente para ahorrar tiempo.")}
                 </p>
               </div>
 
@@ -1099,14 +1102,14 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     <label className="block text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-amber-400" />
-                        Fecha del Encuentro
+                        {t("Fecha del Encuentro")}
                       </span>
                       <button
                         type="button"
                         onClick={() => setMatchDate(new Date().toISOString().split('T')[0])}
                         className="text-[10px] text-amber-400 hover:underline cursor-pointer"
                       >
-                        Hoy
+                        {t("Hoy")}
                       </button>
                     </label>
                     <input
@@ -1122,7 +1125,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     <label className="block text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-amber-400" />
-                        Hora de Inicio
+                        {t("Hora de Inicio")}
                       </span>
                       <button
                         type="button"
@@ -1132,7 +1135,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                         }}
                         className="text-[10px] text-amber-400 hover:underline cursor-pointer"
                       >
-                        Ahora
+                        {t("Ahora")}
                       </button>
                     </label>
                     <input
@@ -1147,7 +1150,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 <div className="text-[11px] text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-slate-800 flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>
-                    El encuentro quedará agendado para <strong>{matchDate}</strong> a las <strong>{matchTime} hs</strong>.
+                    {t("El encuentro quedará agendado para")} <strong>{matchDate}</strong> {t("a las")} <strong>{matchTime} hs</strong>.
                   </span>
                 </div>
               </div>
@@ -1164,17 +1167,17 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
               {/* Question header */}
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block mb-1">
-                  Paso 4 de 5
+                  {t("Paso 4 de 5")}
                 </span>
                 <h3 className="text-lg sm:text-xl font-black text-white">
-                  ¿Qué jugadoras participan?
+                  {t("¿Qué jugadoras participan?")}
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Elegí las convocadas y editá las jugadoras de cada equipo.
+                  {t("Elegí las convocadas y editá las jugadoras de cada equipo.")}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2" role="group" aria-label="Equipo cuya plantilla se edita">
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("Equipo cuya plantilla se edita")}>
                 {(['home', 'away'] as const).map((side) => (
                   <button
                     key={side}
@@ -1198,7 +1201,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 <div className="flex items-center gap-2 text-xs">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   <span className="font-bold text-white">
-                    {selectedRosterIds.length} de {rosterTeam?.players.length || 0} convocadas
+                    {selectedRosterIds.length} de {rosterTeam?.players.length || 0} {t("convocadas")}
                   </span>
                 </div>
 
@@ -1213,7 +1216,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-1.5 rounded-xl shadow transition cursor-pointer flex items-center gap-1.5"
                   >
                     <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    <span>Convocar a todas</span>
+                    <span>{t("Convocar a todas")}</span>
                   </button>
 
                   <button
@@ -1250,7 +1253,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                         type="text"
                         value={newPlayerName}
                         onChange={(e) => setNewPlayerName(e.target.value)}
-                        placeholder="Nombre y Apellido"
+                        placeholder={t("Nombre y Apellido")}
                         className="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-white"
                       />
                     </div>
@@ -1260,11 +1263,11 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                         onChange={(e) => setNewPlayerPosition(e.target.value as any)}
                         className="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-1.5 text-xs text-amber-400 font-bold"
                       >
-                        <option value="S">Armadora (S)</option>
-                        <option value="OH">Punta (OH)</option>
-                        <option value="MB">Central (MB)</option>
-                        <option value="OPP">Opuesta (OPP)</option>
-                        <option value="L">Líbero (L)</option>
+                        <option value="S">{t("Armadora (S)")}</option>
+                        <option value="OH">{t("Punta (OH)")}</option>
+                        <option value="MB">{t("Central (MB)")}</option>
+                        <option value="OPP">{t("Opuesta (OPP)")}</option>
+                        <option value="L">{t("Líbero (L)")}</option>
                       </select>
                     </div>
                   </div>
@@ -1279,11 +1282,11 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     </button>
                   </div>
                   {rosterTeam?.players.some((p) => p.number === newPlayerNumber && p.id !== editingPlayerId) && (
-                    <p className="text-xs text-amber-400">Ese número ya pertenece a otra jugadora del equipo.</p>
+                    <p className="text-xs text-amber-400">{t("Ese número ya pertenece a otra jugadora del equipo.")}</p>
                   )}
                   {editingPlayerId && (
                     <button type="button" className="text-xs text-slate-400 underline" onClick={() => { setEditingPlayerId(null); setNewPlayerName(''); }}>
-                      Cancelar edición
+                      {t("Cancelar edición")}
                     </button>
                   )}
                 </div>
@@ -1355,7 +1358,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 })}
               </div>
               {selectedRosterIds.length === 0 && (
-                <p className="text-xs text-amber-400" role="alert">Convocá al menos una jugadora de {rosterTeam?.name} para continuar.</p>
+                <p className="text-xs text-amber-400" role="alert">{t("Convocá al menos una jugadora de")} {rosterTeam?.name} {t("para continuar.")}</p>
               )}
 
             </div>
@@ -1370,13 +1373,13 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
               {/* Question header */}
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold block mb-1">
-                  Paso 5 de 5
+                  {t("Paso 5 de 5")}
                 </span>
                 <h3 className="text-lg sm:text-xl font-black text-white">
-                  ¡Partido Listo!
+                  {t("¡Partido Listo!")}
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Revisa el resumen y presiona Crear Partido para ir directo al Centro del Partido.
+                  {t("Revisa el resumen y presiona Crear Partido para ir directo al Centro del Partido.")}
                 </p>
               </div>
 
@@ -1392,13 +1395,13 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     </div>
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                        Local
+                        {t("Local")}
                       </span>
                       <span className="text-base sm:text-lg font-black text-white leading-tight">
                         {selectedHomeTeam?.name}
                       </span>
                       <span className="text-[11px] text-slate-400 block">
-                        {selectedHomePlayerIds.length} convocadas
+                        {selectedHomePlayerIds.length} {t("convocadas")}
                       </span>
                     </div>
                   </div>
@@ -1411,13 +1414,13 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                   <div className="flex items-center gap-3 text-right">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                        Visitante
+                        {t("Visitante")}
                       </span>
                       <span className="text-base sm:text-lg font-black text-white leading-tight">
                         {selectedAwayTeam?.name}
                       </span>
                       <span className="text-[11px] text-slate-400 block">
-                        {selectedAwayPlayerIds.length} convocadas
+                        {selectedAwayPlayerIds.length} {t("convocadas")}
                       </span>
                     </div>
                     <div className="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-black text-lg">
@@ -1456,7 +1459,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 >
                   <span className="flex items-center gap-2">
                     <Settings className="w-4 h-4 text-slate-400" />
-                    <span>[ Configuración Avanzada (Opcional) ]</span>
+                    <span>{t("[ Configuración Avanzada (Opcional) ]")}</span>
                   </span>
                   {isAdvancedOpen ? (
                     <ChevronUp className="w-4 h-4 text-slate-400" />
@@ -1471,26 +1474,26 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="text-[10px] font-bold text-slate-400 block mb-1">
-                          Torneo / Competencia
+                          {t("Torneo / Competencia")}
                         </label>
                         <input
                           type="text"
                           value={competition}
                           onChange={(e) => setCompetition(e.target.value)}
-                          placeholder="Ej: Liga Metropolitana Sub 18"
+                          placeholder={t("Ej: Liga Metropolitana Sub 18")}
                           className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
                         />
                       </div>
 
                       <div>
                         <label className="text-[10px] font-bold text-slate-400 block mb-1">
-                          Sede / Cancha
+                          {t("Sede / Cancha")}
                         </label>
                         <input
                           type="text"
                           value={venue}
                           onChange={(e) => setVenue(e.target.value)}
-                          placeholder="Ej: Cancha Central Club Ciudad"
+                          placeholder={t("Ej: Cancha Central Club Ciudad")}
                           className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
                         />
                       </div>
@@ -1499,7 +1502,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     {/* Video Mode Selection */}
                     <div className="space-y-2 pt-2 border-t border-slate-800/80">
                       <label className="text-[10px] font-bold text-slate-400 block">
-                        Vinculación de Video (Opcional):
+                        {t("Vinculación de Video (Opcional):")}
                       </label>
                       <div className="grid grid-cols-3 gap-2">
                         <button
@@ -1525,7 +1528,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                           }`}
                         >
                           <Upload className="w-4 h-4 mx-auto mb-1 text-amber-400" />
-                          <span className="text-[11px] font-bold block">Archivo MP4</span>
+                          <span className="text-[11px] font-bold block">{t("Archivo MP4")}</span>
                         </button>
 
                         <button
@@ -1538,7 +1541,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                           }`}
                         >
                           <Play className="w-4 h-4 mx-auto mb-1 text-emerald-400" />
-                          <span className="text-[11px] font-bold block">Sin Video</span>
+                          <span className="text-[11px] font-bold block">{t("Sin Video")}</span>
                         </button>
                       </div>
 
@@ -1555,7 +1558,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                       {videoMode === 'file' && (
                         <div className="bg-slate-900 p-3 rounded-xl border border-dashed border-slate-700 text-center">
                           <label className="text-amber-400 font-bold text-xs cursor-pointer hover:underline inline-block">
-                            Seleccionar video (.mp4/.mov)
+                            {t("Seleccionar video (.mp4/.mov)")}
                             <input
                               type="file"
                               accept="video/mp4,video/quicktime,video/webm"
@@ -1579,8 +1582,8 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     {/* Initial Rotations (P1 to P6) */}
                     <div className="space-y-2 pt-2 border-t border-slate-800/80">
                       <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
-                        <span>Alineación Inicial Titular (Set 1)</span>
-                        <span className="text-amber-400 text-[10px]">P1 = Saque</span>
+                        <span>{t("Alineación Inicial Titular (Set 1)")}</span>
+                        <span className="text-amber-400 text-[10px]">{t("P1 = Saque")}</span>
                       </div>
 
                       <div className="grid grid-cols-6 gap-1.5 text-center">
@@ -1635,7 +1638,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/80 transition flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Volver</span>
+                <span>{t("Volver")}</span>
               </button>
             ) : (
               <button
@@ -1643,7 +1646,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 onClick={onClose}
                 className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer"
               >
-                Cancelar
+                {t("Cancelar")}
               </button>
             )}
           </div>
@@ -1659,10 +1662,10 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                     type="button"
                     onClick={handleQuickMatch}
                     className="bg-slate-800 hover:bg-slate-700 text-amber-400 hover:text-white font-bold text-xs px-3.5 py-2.5 rounded-xl border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
-                    title="Crear directamente con valores habituales"
+                    title={t("Crear directamente con valores habituales")}
                   >
                     <Zap className="w-3.5 h-3.5" />
-                    <span>[ Partido Rápido ]</span>
+                    <span>{t("[ Partido Rápido ]")}</span>
                   </button>
                 )}
 
@@ -1676,7 +1679,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                   disabled={!selectedHomeTeam}
                   className="bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-black text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer"
                 >
-                  <span>Continuar al Rival</span>
+                  <span>{t("Continuar al Rival")}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -1694,7 +1697,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 disabled={!selectedAwayTeam}
                 className="bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-black text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer"
               >
-                <span>Continuar a Fecha</span>
+                <span>{t("Continuar a Fecha")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -1706,7 +1709,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 onClick={() => setCurrentStep(4)}
                 className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer"
               >
-                <span>Continuar a Plantilla</span>
+                <span>{t("Continuar a Plantilla")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -1728,7 +1731,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 }}
                 className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer"
               >
-                <span>Confirmar Plantilla</span>
+                <span>{t("Confirmar Plantilla")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -1741,7 +1744,7 @@ export const NewMatchModal: React.FC<NewMatchModalProps> = ({
                 className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm px-6 py-3 rounded-xl shadow-xl shadow-amber-500/25 flex items-center gap-2 transition active:scale-98 cursor-pointer"
               >
                 <Volleyball className="w-4 h-4 fill-current" />
-                <span>[ CREAR PARTIDO ]</span>
+                <span>{t("[ CREAR PARTIDO ]")}</span>
                 <ArrowRight className="w-4 h-4 stroke-[3]" />
               </button>
             )}
