@@ -18,7 +18,7 @@ import {
   Inbox
 } from 'lucide-react';
 import { ClientUser, TrialInfo, UserRole } from '../types';
-import { AppLocale, translateUi } from '../shared/locale';
+import { AppLocale, localeLabels, translateUi } from '../shared/locale';
 
 export type GlobalTab = 'home' | 'team' | 'competition' | 'match' | 'analysis' | 'ai' | 'my-videos' | 'settings';
 export type TabType = GlobalTab;
@@ -230,13 +230,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {onLocaleChange && (!isCollapsed || isMobileOpen) && (
           <div className="px-3 pt-2">
             <select
-              aria-label="Idioma"
+              aria-label={t('Idioma')}
               value={locale}
               onChange={(event) => onLocaleChange(event.target.value as AppLocale)}
               className="w-full rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-2 text-xs text-slate-100"
             >
-              <option value="es">Español</option>
-              <option value="pt-BR">Português BR</option>
+              {Object.entries(localeLabels).map(([code, label]) => <option key={code} value={code} lang={code}>{label}</option>)}
             </select>
           </div>
         )}

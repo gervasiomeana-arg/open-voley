@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Volleyball, Check, BarChart3, Video, Clipboar
 import { LeadRegistrationForm } from './LeadRegistrationForm';
 import './welcomeLanding.css';
 import { LandingScoutIllustration } from './LandingScoutIllustration';
-import { AppLocale, getStoredLocale } from '../shared/locale';
+import { AppLocale, getStoredLocale, localeLabels, saveLocale, translateUi } from '../shared/locale';
 interface WelcomeLandingPageProps {
     onStartFreeTrial: () => void;
     onClientLogin: () => void;
@@ -110,7 +110,7 @@ const ptBR: Record<string, string> = {
   "¿Cómo consulto el precio?": "Como consultar os preços?",
   "En Planes y precios podés ver los precios mensuales actuales en pesos y dólares. Si querés conocer el producto primero, completá la solicitud de demo.": "Em Planos e preços, consulte os valores disponíveis. Para conhecer o produto, solicite uma demonstração.",
 };
-const translate = (text: string, locale: 'es' | 'pt-BR') => locale === 'pt-BR' ? (ptBR[text] ?? text) : text;
+const translate = (text: string, locale: AppLocale) => locale === 'pt-BR' ? (ptBR[text] ?? text) : translateUi(text, locale);
 const steps = [
     { label: 'Scout', title: 'El partido, punto por punto.', text: 'Registrá acciones, seguí las rotaciones de ambos equipos y seleccioná a los líberos cuando participan.', icon: Volleyball },
     { label: 'Análisis', title: 'Encontrá qué trabajar.', text: 'Revisá puntos, errores y rendimiento por jugador y fundamento. Volvé del resultado a las acciones que lo explican.', icon: BarChart3 },
@@ -125,13 +125,13 @@ const questions = [
 ];
 function ProductIllustration({ step, locale }: {
     step: number;
-    locale: 'es' | 'pt-BR';
+    locale: AppLocale;
 }) {
     const t = (text: string) => translate(text, locale);
     const top = [1, 6, 5, 2, 3, 4], bottom = [4, 3, 2, 5, 6, 1];
-    return <div className="ov-product" aria-label="Ilustración del flujo de OPEN VOLEY con datos de ejemplo">
+    return <div className="ov-product" aria-label={t("Ilustración del flujo de OPEN VOLEY con datos de ejemplo")}>
    <div className="ov-product-top"><span><span className="ov-live-dot"/> OPEN VOLEY</span><span>{t("Vista ilustrativa")}</span></div>
-   {step === 0 ? <><div className="ov-example-score"><span>{t("Local")}</span><strong>12 <span>-</span> 10</strong><span>{t("Rival")}</span></div><div className="ov-libero-band">L 4 · {t("Local")}</div><div className="ov-court"><div className="ov-court-side ov-court-home">{top.map((p, i) => <div key={p}><small>P{p}{i === 0 ? ' · A' : ''}</small><b>{[1, 16, 14, 7, 9, 11][i]}</b></div>)}</div><div className="ov-net"><span>RED</span></div><div className="ov-court-side ov-court-away">{bottom.map((p, i) => <div key={p}><small>P{p}{i === 2 ? ' · A' : ''}</small><b>{[8, 12, 1, 3, 5, 10][i]}</b></div>)}</div></div><div className="ov-libero-band">L 2 · {t("Rival")}</div><div className="ov-example-action"><span>{t("Local")} · #9</span><b>{t("Ataque")} <ArrowRight size={14}/> {t("Punto")}</b></div></> :
+   {step === 0 ? <><div className="ov-example-score"><span>{t("Local")}</span><strong>12 <span>-</span> 10</strong><span>{t("Rival")}</span></div><div className="ov-libero-band">L 4 · {t("Local")}</div><div className="ov-court"><div className="ov-court-side ov-court-home">{top.map((p, i) => <div key={p}><small>P{p}{i === 0 ? ' · A' : ''}</small><b>{[1, 16, 14, 7, 9, 11][i]}</b></div>)}</div><div className="ov-net"><span>{t("RED")}</span></div><div className="ov-court-side ov-court-away">{bottom.map((p, i) => <div key={p}><small>P{p}{i === 2 ? ' · A' : ''}</small><b>{[8, 12, 1, 3, 5, 10][i]}</b></div>)}</div></div><div className="ov-libero-band">L 2 · {t("Rival")}</div><div className="ov-example-action"><span>{t("Local")} · #9</span><b>{t("Ataque")} <ArrowRight size={14}/> {t("Punto")}</b></div></> :
             step === 1 ? <div className="ov-analysis-example"><span className="ov-eyebrow">{t("Rendimiento por fundamento")}</span><h3>{t("Los datos detrás")}<br />{t("del marcador.")}</h3>{[['Ataque', 72], ['Recepción', 58], ['Saque', 43]].map(([name, value]) => <div className="ov-bar" key={name}><span>{t(String(name))}</span><div><i style={{ width: `${value}%` }}/></div><b>{value}%</b></div>)}<p>{t("Valores de ejemplo para mostrar la lectura de una planilla.")}</p></div> :
                 step === 2 ? <div className="ov-video-example"><div className="ov-video-frame"><Video size={40}/><span>{t("De la acción al vídeo")}</span><div className="ov-video-lines"/></div><div className="ov-example-action"><span>{t("Selección de jugadas")}</span><b>{t("Saques · #9")}</b></div><div className="ov-timeline">{[1, 2, 3, 4, 5, 6].map(n => <span key={n}/>)}</div><p>{t("Ilustración del montaje. El vídeo se carga dentro de la app.")}</p></div> :
                     <div className="ov-training-example"><span className="ov-eyebrow">{t("Próximo entrenamiento")}</span><h3>{t("Una práctica")}<br />{t("con un propósito.")}</h3>{['Elegir el problema del partido', 'Preparar ejercicios', 'Guardar y seguir la evolución'].map((text, i) => <div key={text}><span>0{i + 1}</span><p>{t(text)}</p><Check size={17}/></div>)}<p className="ov-example-note">{t("Ilustración del recorrido de entrenamiento.")}</p></div>}
@@ -155,7 +155,7 @@ export const WelcomeLandingPage: React.FC<WelcomeLandingPageProps> = ({ onStartF
 
     const handleLanguageChange = (nextLocale: AppLocale) => {
       setInternalLocale(nextLocale);
-      window.localStorage.setItem('openvoley_public_locale', nextLocale);
+      saveLocale(nextLocale);
       document.documentElement.lang = nextLocale;
       if (onLocaleChange) {
         onLocaleChange(nextLocale);
@@ -181,11 +181,11 @@ export const WelcomeLandingPage: React.FC<WelcomeLandingPageProps> = ({ onStartF
     useEffect(() => { void fetch('/api/visitors/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain: window.location.hostname, page: window.location.pathname, deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? 'Móvil' : 'PC / Laptop', action: 'Visita Landing Oficial' }) }).catch(() => { }); }, []);
     return <div ref={landingRef} className="ov-landing">
   <a href="#contenido" className="ov-skip">{t("Ir al contenido")}</a>
-  <header className="ov-header"><div className="ov-container ov-nav"><a className="ov-brand" href="#inicio" aria-label="OPEN VOLEY, inicio"><Volleyball aria-hidden="true"/><span>OPEN<span>VOLEY</span></span></a><nav aria-label="Navegación principal"><a href="#herramientas">{t("La plataforma")}</a><a href="#como-funciona">{t("Cómo funciona")}</a><button onClick={onOpenPlansModal}>{t("Planes y precios")}</button></nav><div className="ov-nav-actions"><select aria-label="Idioma / Idioma" value={currentLocale} onChange={e => handleLanguageChange(e.target.value as AppLocale)} style={{maxWidth:110, borderRadius:8, padding:6, background:"transparent", color:"inherit"}}><option value="es" style={{ color: "#101828", backgroundColor: "#ffffff" }}>Español</option><option value="pt-BR" style={{ color: "#101828", backgroundColor: "#ffffff" }}>Português BR</option></select><button className="ov-mobile-plans" onClick={onOpenPlansModal}>{t('Planes')}</button><button className="ov-login" onClick={onClientLogin}>{t("Ingresar")} <ArrowUpRight size={16}/></button><button className="ov-nav-trial" onClick={onStartFreeTrial}>{t("Probar gratis")}</button></div></div></header>
+  <header className="ov-header"><div className="ov-container ov-nav"><a className="ov-brand" href="#inicio" aria-label={t("OPEN VOLEY, inicio")}><Volleyball aria-hidden="true"/><span>OPEN<span>VOLEY</span></span></a><nav aria-label={t("Navegación principal")}><a href="#herramientas">{t("La plataforma")}</a><a href="#como-funciona">{t("Cómo funciona")}</a><button onClick={onOpenPlansModal}>{t("Planes y precios")}</button></nav><div className="ov-nav-actions"><select aria-label={t("Idioma")} value={currentLocale} onChange={e => handleLanguageChange(e.target.value as AppLocale)} style={{maxWidth:110, borderRadius:8, padding:6, background:"transparent", color:"inherit"}}>{Object.entries(localeLabels).map(([code, label]) => <option key={code} value={code} lang={code} style={{ color: "#101828", backgroundColor: "#ffffff" }}>{label}</option>)}</select><button className="ov-mobile-plans" onClick={onOpenPlansModal}>{t('Planes')}</button><button className="ov-login" onClick={onClientLogin}>{t("Ingresar")} <ArrowUpRight size={16}/></button><button className="ov-nav-trial" onClick={onStartFreeTrial}>{t("Probar gratis")}</button></div></div></header>
   <main id="contenido">
    <div className="ov-hero-wrap"><img className="ov-hero-backdrop" src="/media/volley-hero.webp" width="1600" height="900" alt="" aria-hidden="true" fetchPriority="high"/><section id="inicio" className="ov-hero ov-container"><div className="ov-hero-copy"><h1>{t("Leé el partido.")}<br /><span>{t("Decidí mejor.")}</span></h1><p className="ov-hero-description">{t("Scouting, análisis y entrenamiento de vóley, conectados.")}</p><div className="ov-hero-actions"><button className="ov-button ov-button-primary" onClick={onStartFreeTrial}>{t("Probar OPEN VOLEY")} <ArrowUpRight size={19}/></button><a className="ov-text-link" href="#como-funciona">{t("Ver cómo funciona")} <ArrowRight size={17}/></a></div><p className="ov-trial-note">{t("7 días gratis · Sin tarjeta")}</p></div><div className="ov-hero-visual"><div className="ov-laptop"><LandingScoutIllustration locale={currentLocale} /></div></div></section></div>
    <div className="ov-platform-strip"><div className="ov-container"><span>{t("Tu trabajo técnico,")}<br /><strong>{t("conectado.")}</strong></span><p>{t('Partido')} <ArrowRight /> {t('Scout')} <ArrowRight /> {t('Análisis')} <ArrowRight /> {t('Vídeo')} <ArrowRight /> {t('Entrenamiento')}</p></div></div>
-   <section id="herramientas" className="ov-section ov-container"><div className="ov-section-heading"><div><h2>{t("No termina")}<br />{t("cuando termina el set.")}</h2></div><p>{t("La información que registrás durante el partido se convierte en material para analizar, explicar y entrenar.")}</p></div><div className="ov-tool-layout"><div className="ov-tool-list" role="tablist" aria-label="Herramientas de la plataforma">{steps.map((item, i) => { const Icon = item.icon; return <button id={`ov-tab-${i}`} key={item.label} role="tab" aria-selected={step === i} aria-controls="ov-tool-panel" tabIndex={step === i ? 0 : -1} onKeyDown={e => { if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
+   <section id="herramientas" className="ov-section ov-container"><div className="ov-section-heading"><div><h2>{t("No termina")}<br />{t("cuando termina el set.")}</h2></div><p>{t("La información que registrás durante el partido se convierte en material para analizar, explicar y entrenar.")}</p></div><div className="ov-tool-layout"><div className="ov-tool-list" role="tablist" aria-label={t("Herramientas de la plataforma")}>{steps.map((item, i) => { const Icon = item.icon; return <button id={`ov-tab-${i}`} key={item.label} role="tab" aria-selected={step === i} aria-controls="ov-tool-panel" tabIndex={step === i ? 0 : -1} onKeyDown={e => { if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
         e.preventDefault();
         const next = e.key === 'Home' ? 0 : e.key === 'End' ? 3 : (step + (['ArrowUp', 'ArrowLeft'].includes(e.key) ? 3 : 1)) % 4;
         setStep(next);

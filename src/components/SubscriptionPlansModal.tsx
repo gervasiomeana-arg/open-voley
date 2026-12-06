@@ -200,13 +200,13 @@ export const SubscriptionPlansModal: React.FC<SubscriptionPlansModalProps> = ({
 
         <div className="text-center space-y-2 max-w-2xl mx-auto pt-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase tracking-wide">
-            <Sparkles className="w-3.5 h-3.5" /> {locale === 'pt-BR' ? 'Planos oficiais OPEN VOLEY' : 'Suscripción Oficial OPEN VOLEY'}
+            <Sparkles className="w-3.5 h-3.5" /> {locale === 'pt-BR' ? 'Planos oficiais OPEN VOLEY' : t('Suscripción Oficial OPEN VOLEY')}
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
-            {locale === 'pt-BR' ? 'Escolha seu plano para a temporada' : 'Elige tu Plan y Activa tu Temporada'}
+            {locale === 'pt-BR' ? 'Escolha seu plano para a temporada' : t('Elige tu Plan y Activa tu Temporada')}
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
-            {locale === 'pt-BR' ? 'Preços para o Brasil em dólares americanos (USD). Não há conversão automática para reais (BRL).' : 'Elegí tu plan con pago mensual en pesos o dólares.'}
+            {locale === 'pt-BR' ? 'Preços para o Brasil em dólares americanos (USD). Não há conversão automática para reais (BRL).' : t('Elegí tu plan con pago mensual en pesos o dólares.')}
           </p>
         </div>
 
@@ -249,7 +249,7 @@ export const SubscriptionPlansModal: React.FC<SubscriptionPlansModalProps> = ({
             const displayPrice = locale === 'pt-BR'
               ? brazilPrices?.[plan.id] != null ? `US$ ${Number(brazilPrices[plan.id]).toFixed(2)}` : 'Preço sob consulta'
               : !catalog ? 'Cargando…' : currency === 'ARS' ? `$${price.toLocaleString('es-AR')}` : `$${price}`;
-            const periodLabel = locale === 'pt-BR' ? 'por mês' : '/ mes';
+            const periodLabel = locale === 'pt-BR' ? 'por mês' : t('/ mes');
             const localizedPlan = locale === 'pt-BR' ? ptPlanContent[plan.id] : null;
             const isLoadingThis = loadingPlanId === plan.id;
 
@@ -263,7 +263,7 @@ export const SubscriptionPlansModal: React.FC<SubscriptionPlansModalProps> = ({
 
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-lg font-black text-white">{localizedPlan?.name ?? plan.name}</h3>
+                    <h3 className="text-lg font-black text-white">{localizedPlan?.name ?? t(plan.name)}</h3>
                     <p className="text-xs text-slate-400 mt-1 min-h-[32px]">{localizedPlan?.tagline ?? plan.tagline}</p>
                   </div>
 
@@ -329,7 +329,7 @@ export const SubscriptionPlansModal: React.FC<SubscriptionPlansModalProps> = ({
               </a>
             </>
           ) : (
-            <p className="text-sm font-bold text-sky-200">Ingresá con tu cuenta de Google en OPEN VOLEY para continuar con el pago.</p>
+            <p className="text-sm font-bold text-sky-200">{t('Ingresá con tu cuenta de Google en OPEN VOLEY para continuar con el pago.')}</p>
           )}
           <p id="mp-payment-link-details" className="text-xs leading-relaxed text-slate-300">
             Se abre Mercado Pago en otra pestaña. OPEN VOLEY no configura un débito mensual automático con esta opción. El acceso se activa después de que administración verifique el pago; abrir el enlace no activa una licencia.
