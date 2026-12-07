@@ -885,8 +885,24 @@ const messages: Record<string, readonly [string, string]> = {
   "Break Point %": ["Break Point %","Break %"],
   "Aces": ["Aces","Aces"],
   "Pos %": ["Pos %","Pos %"],
+"Seleccioná equipos de tu biblioteca para generar el fixture. Los resultados y las tablas se guardan en tu cuenta.": ["Select teams from your library to generate the schedule. Results and standings are saved to your account.","Sélectionnez les équipes de votre bibliothèque pour générer le calendrier. Les résultats et classements sont enregistrés dans votre compte."],
+"jugadas": ["plays","actions"],
+"acciones de": ["actions for","actions de"],
+"No se asigna una prioridad de entrenamiento por volumen de acciones. Revisá la evidencia y el contexto con el cuerpo técnico.": ["Training priority is not assigned based on action volume. Review the evidence and context with the coaching staff.","La priorité d’entraînement n’est pas déterminée par le volume d’actions. Examinez les données et le contexte avec le staff technique."],
 };
 
 export function translateInternational(text: string, locale: InternationalLocale): string {
-  return messages[text]?.[locale === 'en' ? 0 : 1] ?? text;
+  const index = locale === 'en' ? 0 : 1;
+  const exact = messages[text]?.[index];
+  if (exact !== undefined) return exact;
+  const patterns: [RegExp, string, string][] = [
+    [/^Se registraron (\d+) ataques: (\d+) terminaron en punto y (\d+) en error\.$/, '$1 attacks recorded: $2 resulted in points and $3 in errors.', '$1 attaques enregistrées : $2 points et $3 erreurs.'],
+    [/^Basado en (\d+) ataques registrados\.$/, 'Based on $1 recorded attacks.', 'Basé sur $1 attaques enregistrées.'],
+    [/^Se registraron (\d+) saques\.$/, '$1 serves recorded.', '$1 services enregistrés.'],
+    [/^Registro parcial: (\d+) acciones registradas y (\d+) puntos en el marcador\. Las estadísticas describen sólo las acciones cargadas\.$/, 'Partial record: $1 recorded actions and $2 scoreboard points. Statistics describe recorded actions only.', 'Relevé partiel : $1 actions enregistrées et $2 points au score. Les statistiques décrivent uniquement les actions saisies.']
+  ];
+  for (const [pattern, en, fr] of patterns) {
+    if (pattern.test(text)) return text.replace(pattern, index === 0 ? en : fr);
+  }
+  return text;
 }
