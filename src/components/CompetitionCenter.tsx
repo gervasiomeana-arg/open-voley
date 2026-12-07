@@ -196,7 +196,7 @@ export const CompetitionCenter: React.FC<CompetitionCenterProps> = ({
     );
   }
   return (
-    <section className="space-y-4 text-slate-100" aria-label="Competiciones">
+    <LocalizedTree locale={getStoredLocale()}><section className="space-y-4 text-slate-100" aria-label="Competiciones">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-xl font-black">
           <Trophy className="text-amber-400" />
@@ -703,7 +703,7 @@ export const CompetitionCenter: React.FC<CompetitionCenterProps> = ({
           </form>
         </div>
       )}
-    </section>
+    </section></LocalizedTree>
   );
 };
 function pointsLabel(system: Tournament["pointsSystem"]) {
